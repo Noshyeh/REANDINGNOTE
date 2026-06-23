@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>读书笔记 — 电子游戏中的能动之物</title>
+
+<link href="./读书笔记 — 电子游戏中的能动之物_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --bg-deep: #ebe4d6;
+  --ink: #2c2418;
+  --ink-light: #5a4e3a;
+  --accent: #8b4513;
+  --accent-warm: #c2703e;
+  --accent-gold: #b8860b;
+  --accent-teal: #2e6b62;
+  --accent-rose: #9e4a5f;
+  --card-bg: rgba(255,252,245,0.72);
+  --card-border: rgba(139,69,19,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.9;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+.progress-bar {
+  position:fixed; top:0; left:0; height:3px; z-index:9999;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm), var(--accent-gold));
+  transform-origin: left; transform: scaleX(0);
+  width:100%;
+}
+.section-reveal { opacity:0; transform:translateY(40px); }
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 24px rgba(44,36,24,0.06);
+}
+blockquote {
+  border-left: 3px solid var(--accent-warm);
+  padding-left: 1.2em;
+  font-style: italic;
+  color: var(--ink-light);
+}
+.divider {
+  width:60px; height:2px; margin:2rem auto;
+  background: linear-gradient(90deg, transparent, var(--accent-warm), transparent);
+}
+.tag {
+  display:inline-block; padding:2px 10px; border-radius:20px;
+  font-size:0.75rem; letter-spacing:0.05em;
+  font-family:'Inter',sans-serif; font-weight:500;
+}
+.mindmap-container {
+  width:100%; overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding: 20px 0;
+}
+.mindmap-container svg { 
+  display:block; 
+  margin:0 auto; 
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+}
+.mindmap-node { cursor:pointer; transition: all 0.3s ease; }
+.mindmap-node:hover { filter: brightness(1.1); }
+.mindmap-link { fill:none; stroke-width:2; opacity:0.6; }
+.mindmap-label {
+  font-family:'Noto Serif SC',serif;
+  fill: #fff; font-size:13px; font-weight:600;
+  text-anchor:middle; pointer-events:none;
+}
+.mindmap-sublabel {
+  font-family:'Noto Serif SC',serif;
+  fill: var(--ink); font-size:12px; font-weight:400;
+  text-anchor:middle;
+}
+.note-num {
+  font-family:'JetBrains Mono',monospace;
+  color: var(--accent-warm); font-size:0.85rem;
+  font-weight:400;
+}
+@keyframes float {
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+}
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+/* 图表容器边距优化 */
+.chart-container {
+  width: 100%;
+  padding: 20px 10px 30px 10px;
+}
+.chart-container .card {
+  padding: 24px 20px 30px 20px;
+}
+#chartTypes, #chartRules {
+  width: 100%;
+  height: 380px;
+}
+
+@media (max-width:768px) {
+  .mindmap-container svg { min-width:900px; }
+  .chart-container { padding: 10px 5px 20px 5px; }
+  .chart-container .card { padding: 16px 10px 20px 10px; }
+  #chartTypes, #chartRules { height: 340px; }
+}
+</style>
+<style>
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-32{bottom:8rem}.left-10{left:2.5rem}.right-1\/4{right:25%}.right-16{right:4rem}.top-1\/3{top:33.333333%}.top-20{top:5rem}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-10{margin-top:2.5rem;margin-bottom:2.5rem}.my-8{margin-top:2rem;margin-bottom:2rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-6{margin-top:1.5rem}.flex{display:flex}.hidden{display:none}.h-12{height:3rem}.h-20{height:5rem}.h-32{height:8rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-20{width:5rem}.w-32{width:8rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-3{gap:0.75rem}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.3em\]{letter-spacing:0.3em}.opacity-10{opacity:0.1}@media (min-width: 768px){.md\:p-8{padding:2rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:text-7xl{font-size:4.5rem;line-height:1}}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="hero">
+  <div class="absolute inset-0 z-0" style="background: radial-gradient(ellipse at 30% 20%, rgba(194,112,62,0.12) 0%, transparent 55%), radial-gradient(ellipse at 70% 80%, rgba(46,107,98,0.08) 0%, transparent 50%), linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);">
+  </div>
+  <!-- Floating decorative elements -->
+  <div class="absolute top-20 left-10 w-32 h-32 rounded-full opacity-10 float-anim" style="background: var(--accent-warm); animation-delay: 0s;"></div>
+  <div class="absolute bottom-32 right-16 w-20 h-20 rounded-full opacity-8 float-anim" style="background: var(--accent-teal); animation-delay: 1.5s;"></div>
+  <div class="absolute top-1/3 right-1/4 w-12 h-12 rounded-full opacity-6 float-anim" style="background: var(--accent-gold); animation-delay: 3s;"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+    <p class="text-sm tracking-[0.3em] uppercase mb-6" style="font-family:'Inter',sans-serif;color:var(--accent-warm);">
+      Digital Humanities · Reading Notes
+    </p>
+    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-6" style="font-family:'ZCOOL XiaoWei',serif;color:var(--ink);">
+      当物开始<span style="color:var(--accent-warm);">行动</span>
+    </h1>
+    <p class="text-lg md:text-xl leading-relaxed mb-4" style="color:var(--ink-light);max-width:640px;margin:0 auto;">
+      ——读陈鑫《电子游戏中的能动之物：规则与叙事的交织之所》
+    </p>
+    <div class="divider"></div>
+    <p class="text-sm mt-6" style="font-family:'Inter',sans-serif;color:var(--ink-light);opacity:0.7;">
+      原文发表于《数字人文研究》2024年第4卷第3期
+    </p>
+    <div class="mt-12 flex flex-wrap justify-center gap-3">
+      <span class="tag" style="background:rgba(139,69,19,0.1);color:var(--accent);">游戏研究</span>
+      <span class="tag" style="background:rgba(46,107,98,0.1);color:var(--accent-teal);">数字人文</span>
+      <span class="tag" style="background:rgba(184,134,11,0.1);color:var(--accent-gold);">物转向</span>
+      <span class="tag" style="background:rgba(158,74,95,0.1);color:var(--accent-rose);">叙事学</span>
+      <span class="tag" style="background:rgba(139,69,19,0.08);color:var(--accent-warm);">能动性</span>
+    </div>
+    <div class="mt-16 animate-bounce" style="color:var(--accent-warm);opacity:0.5;">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto;"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MIND MAP ═══════════════ -->
+<section class="relative py-20 px-4" id="mindmapSection" style="background:linear-gradient(180deg,var(--bg-deep),var(--bg));">
+  <div class="max-w-6xl mx-auto section-reveal">
+    <div class="text-center mb-10">
+      <p class="note-num mb-2">01</p>
+      <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family:'ZCOOL XiaoWei',serif;">文献脉络 · 思维导图</h2>
+      <p class="text-sm" style="color:var(--ink-light);">悬停节点可查看详细内容，点击可展开/收起子节点</p>
+    </div>
+    <div class="card p-4 md:p-8 mindmap-container" id="mindmapWrap">
+      <svg id="mindmapSvg" viewBox="-40 -20 1040 720" width="1000" height="700">
+        <!-- Links drawn first (behind nodes) -->
+        <g id="links">
+          <!-- Center to branches -->
+          <path class="mindmap-link" d="M500,350 C400,350 340,150 260,150" stroke="#c2703e"></path>
+          <path class="mindmap-link" d="M500,350 C400,350 300,270 200,270" stroke="#2e6b62"></path>
+          <path class="mindmap-link" d="M500,350 C400,350 320,410 220,410" stroke="#b8860b"></path>
+          <path class="mindmap-link" d="M500,350 C600,350 680,140 760,140" stroke="#9e4a5f"></path>
+          <path class="mindmap-link" d="M500,350 C600,350 700,280 800,280" stroke="#6b5b3e"></path>
+          <path class="mindmap-link" d="M500,350 C600,350 680,430 770,430" stroke="#4a6b8b"></path>
+          <path class="mindmap-link" d="M500,350 C500,450 500,530 500,570" stroke="#7a5c3e"></path>
+          <!-- Sub-branches from branch 1 (理论背景) -->
+          <path class="mindmap-link sub-link" d="M260,150 C220,150 170,100 120,100" stroke="#c2703e" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M260,150 C220,150 170,190 120,190" stroke="#c2703e" opacity="0.35"></path>
+          <!-- Sub-branches from branch 2 (物的分类) -->
+          <path class="mindmap-link sub-link" d="M200,270 C160,270 120,230 80,230" stroke="#2e6b62" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M200,270 C160,270 120,270 80,270" stroke="#2e6b62" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M200,270 C160,270 120,310 80,310" stroke="#2e6b62" opacity="0.35"></path>
+          <!-- Sub-branches from branch 3 (能动性理论) -->
+          <path class="mindmap-link sub-link" d="M220,410 C180,410 130,380 80,380" stroke="#b8860b" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M220,410 C180,410 130,440 80,440" stroke="#b8860b" opacity="0.35"></path>
+          <!-- Sub-branches from branch 4 (叙事类型) -->
+          <path class="mindmap-link sub-link" d="M760,140 C800,140 850,100 900,100" stroke="#9e4a5f" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M760,140 C800,140 850,180 900,180" stroke="#9e4a5f" opacity="0.35"></path>
+          <!-- Sub-branches from branch 5 (案例) -->
+          <path class="mindmap-link sub-link" d="M800,280 C840,280 880,250 930,250" stroke="#6b5b3e" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M800,280 C840,280 880,310 930,310" stroke="#6b5b3e" opacity="0.35"></path>
+          <!-- Sub-branches from branch 6 (结论) -->
+          <path class="mindmap-link sub-link" d="M770,430 C810,430 860,400 910,400" stroke="#4a6b8b" opacity="0.35"></path>
+          <path class="mindmap-link sub-link" d="M770,430 C810,430 860,460 910,460" stroke="#4a6b8b" opacity="0.35"></path>
+        </g>
+        <!-- Center Node -->
+        <g class="mindmap-node" transform="translate(500,350)">
+          <ellipse rx="90" ry="40" fill="var(--accent)" opacity="0.9"></ellipse>
+          <text class="mindmap-label" y="5" font-size="14">能动之物</text>
+        </g>
+        <!-- Branch 1: 理论背景 -->
+        <g class="mindmap-node" transform="translate(260,150)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#c2703e" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">理论背景</text>
+        </g>
+        <text class="mindmap-sublabel" x="120" y="103" font-size="11">游戏学 vs 叙事学</text>
+        <text class="mindmap-sublabel" x="120" y="193" font-size="11">尤尔: 规则 + 虚构</text>
+        <!-- Branch 2: 物的分类 -->
+        <g class="mindmap-node" transform="translate(200,270)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#2e6b62" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">物的分类</text>
+        </g>
+        <text class="mindmap-sublabel" x="80" y="233" font-size="11">虚构的物</text>
+        <text class="mindmap-sublabel" x="80" y="273" font-size="11">模拟的物</text>
+        <text class="mindmap-sublabel" x="80" y="313" font-size="11">真实的物</text>
+        <!-- Branch 3: 能动性理论 -->
+        <g class="mindmap-node" transform="translate(220,410)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#b8860b" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">能动性理论</text>
+        </g>
+        <text class="mindmap-sublabel" x="80" y="383" font-size="11">初级能动者(人)</text>
+        <text class="mindmap-sublabel" x="80" y="443" font-size="11">次级能动者(物)</text>
+        <!-- Branch 4: 叙事类型 -->
+        <g class="mindmap-node" transform="translate(760,140)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#9e4a5f" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">叙事类型</text>
+        </g>
+        <text class="mindmap-sublabel" x="900" y="103" font-size="11">生成叙事</text>
+        <text class="mindmap-sublabel" x="900" y="183" font-size="11">嵌入叙事</text>
+        <!-- Branch 5: 案例分析 -->
+        <g class="mindmap-node" transform="translate(800,280)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#6b5b3e" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">案例分析</text>
+        </g>
+        <text class="mindmap-sublabel" x="930" y="253" font-size="11">物理引擎 + 化学引擎</text>
+        <text class="mindmap-sublabel" x="930" y="313" font-size="11">"聪明的谎言"</text>
+        <!-- Branch 6: 核心结论 -->
+        <g class="mindmap-node" transform="translate(770,430)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#4a6b8b" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">核心结论</text>
+        </g>
+        <text class="mindmap-sublabel" x="910" y="403" font-size="11">自由之下的控制</text>
+        <text class="mindmap-sublabel" x="910" y="463" font-size="11">玩是谦恭</text>
+        <!-- Branch 7: 学术对话 -->
+        <g class="mindmap-node" transform="translate(500,570)">
+          <rect x="-70" y="-22" width="140" height="44" rx="22" fill="#7a5c3e" opacity="0.85"></rect>
+          <text class="mindmap-label" y="5">学术对话</text>
+        </g>
+        <text class="mindmap-sublabel" x="500" y="620" font-size="11">尤尔 · 阿尔萨斯 · 盖尔 · 博格斯特 · 詹金斯 · 姜宇辉</text>
+      </svg>
+    </div>
+    <!-- Tooltip for mindmap -->
+    <div id="mmTooltip" class="card px-4 py-3 text-sm absolute hidden" style="z-index: 100; max-width: 280px; pointer-events: none; font-size: 0.85rem; color: var(--ink-light); box-shadow: rgba(0, 0, 0, 0.12) 0px 8px 32px;">论文核心概念：被规则赋予能动性、能与玩家和环境中其他物交互的游戏内物品。它们作为次级能动者，承载着设计者的意图。</div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 1: 引言 ═══════════════ -->
+<section class="py-20 px-4" id="sec1">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">02</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">引言：当石头有了意志</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        想象你站在一座火山前。空气灼热，远处传来岩浆翻涌的低响。你的角色没有防火能力，而前方的路只有一条——你必须穿越这片炼狱。你注意到脚边有一只细小的蜥蜴，它通体赤红，在岩石间警觉地颤动着触角。你知道，抓住它，用它炼药，就能安然走入火焰的腹地。
+      </p>
+      <p>
+        这不是一段小说的情节。这是《塞尔达传说：旷野之息》中，千万玩家都曾经历过的时刻。而陈鑫在这篇论文中追问的，恰恰是这样一个看似简单却意味深长的问题：<strong style="color:var(--ink);">这只蜥蜴，究竟是什么？</strong>
+      </p>
+      <p>
+        它不是一个贴图，不是一段文字，也不仅仅是一帧帧动画的集合。它有行为规则，有化学属性，有与玩家和环境中其他物交互的能力。在陈鑫的笔下，这只蜥蜴成为了一个"能动之物"——一个被规则赋予了意志的物，一个游戏设计者借以向玩家言说的代理人。
+      </p>
+      <p>
+        这篇发表于《数字人文研究》2024年第3期的论文，以游戏为中心，却远不止于游戏。它触及了数字人文领域中几个最核心的议题：<strong style="color:var(--ink);">数字文本中物的本体论地位、规则与叙事的关系、互动性背后的权力结构。</strong>读完此文，我深感它既是一篇严谨的学术论文，也是一封写给所有在游戏世界中被一块石头绊倒、因一阵风而改变路线的玩家的情书。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 2: 理论溯源 ═══════════════ -->
+<section class="py-20 px-4" id="sec2" style="background:linear-gradient(180deg,var(--bg),var(--bg-deep));">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">03</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">一场未竟的争论：从游戏学到叙事学</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        论文的开篇，将我们带回二十一世纪初那场著名的"游戏学-叙事学之争"。这场争论的核心并不复杂：游戏的本质，究竟是规则，还是叙事？游戏学者说，没有规则就没有游戏；叙事学者说，游戏之所以打动我们，是因为它在讲故事。
+      </p>
+      <p>
+        陈鑫的处理方式令人欣赏。她没有急于选边站队，而是以一种数字人文研究者特有的审慎指出：这场争论的本质是"严重的用词不当所引发的讨论"。当双方逐渐意识到彼此并非水火不容，问题便从"谁更接近本质"悄然转变为——<strong style="color:var(--ink);">规则与叙事之间，究竟是什么关系？</strong>
+      </p>
+      <blockquote class="my-8">
+        "最重要的问题，已经不是规则和叙事谁更接近游戏的本质，而是规则和叙事之间的关系是什么，以及如何更好地将二者结合在一起。"
+      </blockquote>
+      <p>
+        这一转向，在我看来，正是数字人文精神的缩影。它不追求一个终极的定义，而是寻求理解事物之间关系的地图。从"是什么"到"如何关联"，这不仅仅是游戏研究的方法论进步，更是一种看待数字文化产品的世界观转变。
+      </p>
+      <p>
+        在此基础上，陈鑫引入了尤尔（Jesper Juul）的"半真实"理论和阿尔萨斯（Espen Aarseth）的反思。尤尔认为，游戏是"真实规则和虚构世界"的结合体；而阿尔萨斯不满于尤尔对"虚构"一词的泛化使用，他追问：<strong style="color:var(--ink);">游戏中难道不存在一些在本体论上就不同于小说和电影中虚构内容的东西吗？</strong>
+      </p>
+      <p>
+        这个问题，如同一把钥匙，打开了论文最核心的宝藏——物的维度。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 3: 物的本体论 ═══════════════ -->
+<section class="py-20 px-4" id="sec3">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">04</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">物的三重世界：虚构、模拟与真实</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        阿尔萨斯以"门"为例，揭示了一个我们日常游玩时从未留意的秘密：游戏中的门有两种。一种是贴图——你看见它，却无法打开它，它只是一扇门的样子。另一种是模拟——你可以推开它，穿过它，进入另一个空间。更有甚者，迷宫不需要任何物理实体，只要存在一种供人探索的结构，它就是"真实"的。
+      </p>
+    </div>
+
+    <!-- ECharts: Three Types of Things -->
+    <div class="chart-container">
+      <div class="card">
+        <div id="chartTypes"></div>
+      </div>
+    </div>
+
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        陈鑫在这个分类的基础上，引入了盖尔（Alfred Gell）的人类学理论。盖尔所说的"能动性"，是指开启某个因果序列、使得某些行动发生的能力。一把椅子在小说中只能被描写，而在游戏中，一把椅子可以被推动、被打碎、甚至可以被用来堵门——它拥有了某种"意志"。
+      </p>
+      <p>
+        但这里的"意志"从何而来？陈鑫的回答清晰而深刻：<strong style="color:var(--ink);">它来自游戏设计者。</strong>设计者是"初级能动者"，拥有真正的心理和意图；而游戏中的能动之物是"次级能动者"，它们是设计者意志的代理。就像这只避火蜥蜴，它的敏感、它的躲藏、它在烹饪系统中的转化——这一切规则的背后，是设计师对一段冒险旅程的精心编排。
+      </p>
+      <blockquote class="my-8">
+        这种理解让我不禁战栗：我们在游戏中与每一个"物"的相遇，本质上都是在与一个隐藏在代码背后的人类心灵的相遇。
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 4: 叙事的双翼 ═══════════════ -->
+<section class="py-20 px-4" id="sec4" style="background:linear-gradient(180deg,var(--bg-deep),var(--bg));">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">05</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">生成与嵌入：叙事的双翼</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        论文最精彩的部分，或许是对游戏叙事机制的剖析。陈鑫借助詹金斯（Henry Jenkins）的环境叙事理论，将游戏叙事分为两种相互缠绕的形态：<strong style="color:var(--ink);">生成叙事</strong>（emergent narratives）和<strong style="color:var(--ink);">嵌入叙事</strong>（embedded narratives）。
+      </p>
+      <p>
+        生成叙事是玩家创造的。它不在任何脚本中，不写在任何对话框里。它发生在你决定把山上的石头推下去砸死怪物那一刻——石头有重量、有碰撞体积、滚动有轨迹，这些规则共同构成了一段独一无二的叙事体验。这段体验只属于你，无法被复制。
+      </p>
+      <p>
+        嵌入叙事则是设计者埋下的。它不是一个过场动画，不是一段字幕，而是被拆解成无数碎片，散落在世界的各个角落。你需要自己去发现、去拼凑、去理解。
+      </p>
+      <p>
+        然而，陈鑫最深刻的洞见在于：<strong style="color:var(--ink);">这两种叙事并非对立，而是同一种叙事的不同面向。</strong>
+      </p>
+      <blockquote class="my-8">
+        "生成叙事是玩家角度出发看到的微观的体验，嵌入叙事则是设计者角度出发，通过设计物的规则，实现对生成叙事的宏观把握。"
+      </blockquote>
+      <p>
+        当我读到这句话时，想起了自己在《旷野之息》中的体验。我以为自己是自由地探索着这个世界，但回头看去，我的每一步"偶然"，都恰好将我引向了下一个故事的入口。这种自由，是一种被精心设计的自由。它让我感到一种奇特的温暖——有人在遥远的京都，想象过我会站在这座火山前，想象过我可能需要的帮助，然后悄悄地将一只蜥蜴放在了脚边。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 5: 聪明的谎言 ═══════════════ -->
+<section class="py-20 px-4" id="sec5">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">06</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">聪明的谎言：规则的诗学</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        《旷野之息》的制作组将游戏内的物品分为两大类：<strong style="color:var(--ink);">物质</strong>（树木、石头、武器、角色）和<strong style="color:var(--ink);">元素</strong>（火、水、风、电）。这两大类之间存在三种基本规则：元素可以改变物质的状态，元素可以改变元素的状态，但物质不能改变物质的状态。
+      </p>
+      <p>
+        这些规则不是对现实的忠实模拟——它们是简化的、选择性的、充满设计意图的。但正是这种简化，产生了堂田卓宏所说的"聪明的谎言"的效果：简单的规则组合在一起，产生的效果不是相加，而是相乘。
+      </p>
+    </div>
+
+    <!-- ECharts: Rule System -->
+    <div class="chart-container">
+      <div class="card">
+        <div id="chartRules"></div>
+      </div>
+    </div>
+
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        论文在此展现了极强的分析力。陈鑫指出，制作组还设计了三种隐性引导方法——"引力法则""三角法则""三个标尺法则"——来确保玩家的自由探索最终与嵌入叙事完美汇合。不同的物对玩家有不同的"引力"，高亮的、奇特的、确定能带来收益的物品最具吸引力。设计师正是利用这些引力，在不剥夺玩家自由感的前提下，引导他们走向故事的核心。
+      </p>
+      <blockquote class="my-8">
+        "任天堂永远会回应你的好奇心"——这句话在游戏玩家中广为流传。而陈鑫告诉我们，这种"回应"绝非偶然，它是规则的诗学。
+      </blockquote>
+      <p>
+        从数字人文的视角来看，这里的启示是深远的。当我们谈论"数字叙事"时，我们谈论的不仅仅是将传统故事搬到屏幕上，而是一种全新的叙事范式：在这种范式中，叙事不再是一条线性的路径，而是一个由规则和物的交互构成的<strong style="color:var(--ink);">可能性空间</strong>。玩家的每一次选择，都是在这个空间中的独特行走。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 6: 反思与批判 ═══════════════ -->
+<section class="py-20 px-4" id="sec6" style="background:linear-gradient(180deg,var(--bg),var(--bg-deep));">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">07</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">自由的幻觉：玩是谦恭，不是解放</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        论文的结尾，笔锋一转，从游戏的内部世界走向了更为广阔的社会-哲学空间。陈鑫回到了数字人文领域最古老的焦虑之一：<strong style="color:var(--ink);">在数字时代，读者/玩家的自由是真实的吗？</strong>
+      </p>
+      <p>
+        早期的超文本研究者曾将数字文本视为罗兰·巴特"作者之死"的实现——读者终于自由了，可以自主选择路径。但陈鑫的论文，以一种冷静而富有洞察力的方式，击碎了这种乐观主义。
+      </p>
+      <p>
+        她指出，游戏设计者规划玩家行为的手段，远比传统作者规划读者行为的手段更加精细和全面。传统小说的作者只能控制文字和叙事顺序；而游戏设计者通过能动之物，控制着玩家的每一个交互、每一次选择、甚至每一次"自由"的发现。你以为你在自由地探索，实际上你的每一步都在设计者的计算之中。
+      </p>
+      <blockquote class="my-8">
+        "阅读超文本的人、玩游戏的人从来不比阅读的人更自由。"
+      </blockquote>
+      <p>
+        这个结论初读令人沮丧，但陈鑫并未让它停留在批判的层面。她引用了姜宇辉的话作为收束：<strong style="color:var(--ink);">"玩是谦恭，不是解放。"</strong>这句话如同一声晨钟，将我们从对自由的执念中唤醒。也许，我们在游戏中寻找的，从来不是无边无际的自由；而是在有限的规则中，与一个被精心设计的世界相遇时，那种被理解、被回应的温暖。
+      </p>
+      <p>
+        从这个意义上说，数字人文不仅帮助我们理解数字文化产品的结构和机制，更帮助我们理解人与技术之间那种微妙而深刻的关系——在这种关系中，控制与自由、设计与体验、规则与叙事，从来不是二元对立，而是彼此缠绕、相互生成的。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 7: 总结 ═══════════════ -->
+<section class="py-20 px-4" id="sec7">
+  <div class="max-w-3xl mx-auto section-reveal">
+    <p class="note-num mb-2">08</p>
+    <h2 class="text-3xl font-bold mb-6" style="font-family:'ZCOOL XiaoWei',serif;">余韵：与物的重逢</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="space-y-5 text-base leading-loose" style="color:var(--ink-light);">
+      <p>
+        读完这篇论文，我重新打开了《旷野之息》。这一次，我不再急于完成任务、不再急于征服地图上的每一个标记。我停下来，看着一块石头。它静静地躺在山坡上，有重量，有碰撞体积，可以被推动，可以从高处滚落。
+      </p>
+      <p>
+        尤尔说，如果一块石头有了碰撞体积，玩家就会把它当作一块真实的石头。陈鑫说，这种"真实"来自于规则赋予的能动性。而我此刻想说的是：这块石头，是某个人放在这里的。不是物理意义上的"放"，而是意图意义上的"放"。他们想过你会走到这里，想过你可能会对这块石头产生好奇，想过你推动它之后的每一种可能。
+      </p>
+      <p>
+        这就是数字人文教会我的事情：<strong style="color:var(--ink);">在每一个数字物的背后，都有一个人类的意图在等待被重新发现。</strong>
+      </p>
+      <p>
+        陈鑫的论文，以严谨的学术态度、精巧的理论架构和温暖的现实关怀，向我们展示了游戏规则与叙事之间那条隐秘而美丽的纽带。在这条纽带的两端，站着设计者和玩家，而连接他们的，是一只蜥蜴、一块石头、一扇门——以及无数正在等待被赋予"意志"的物。
+      </p>
+      <p>
+        也许正如论文所言，这种"极致"永远无法达到。但追求它的过程本身，就已经足够动人。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="py-16 px-4 text-center" style="background:var(--bg-deep);border-top:1px solid var(--card-border);">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-sm mb-4" style="font-family:'Inter',sans-serif;color:var(--ink-light);">
+      文献信息
+    </p>
+    <p class="text-sm leading-relaxed" style="color:var(--ink-light);opacity:0.8;">
+      陈鑫. 电子游戏中的能动之物：规则与叙事的交织之所[J]. 数字人文研究, 2024, 4(3): 104-114.
+    </p>
+    <div class="divider"></div>
+    <p class="text-xs" style="font-family:'Inter',sans-serif;color:var(--ink-light);opacity:0.5;">
+      Digital Humanities Reading Note · Crafted with care
+    </p>
+  </div>
+</footer>
+
+<script src="./读书笔记 — 电子游戏中的能动之物_files/gsap.min.js.下载"></script>
+<script src="./读书笔记 — 电子游戏中的能动之物_files/ScrollTrigger.min.js.下载"></script>
+<script src="./读书笔记 — 电子游戏中的能动之物_files/echarts.min.js.下载"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── Progress Bar ── */
+gsap.to('#progressBar', {
+  scaleX: 1,
+  ease: 'none',
+  scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+});
+
+/* ── Section Reveals ── */
+document.querySelectorAll('.section-reveal').forEach(el => {
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 1, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+  });
+});
+
+/* ── Hero Parallax ── */
+gsap.to('#hero .absolute', {
+  yPercent: -20,
+  scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+});
+
+/* ── Mind Map Tooltips ── */
+const tooltipData = {
+  '能动之物': '论文核心概念：被规则赋予能动性、能与玩家和环境中其他物交互的游戏内物品。它们作为次级能动者，承载着设计者的意图。',
+  '理论背景': '游戏学（ludology）与叙事学（narratology）之争是论文的理论起点。尤尔提出游戏是"真实规则+虚构世界"的结合，阿尔萨斯则批评其对"虚构"概念的泛化使用。',
+  '物的分类': '阿尔萨斯将游戏中的物分为三类：虚构的物（贴图，无法互动）、模拟的物（遵循规则，可互动）、真实的物（规则/理念的实体化）。后两者合称"能动之物"。',
+  '能动性理论': '源自盖尔（Alfred Gell）的人类学理论。初级能动者=人类（设计者），拥有心理和意图；次级能动者=物，代理设计者的意志。能动性=开启因果序列的能力。',
+  '叙事类型': '詹金斯提出环境叙事理论。生成叙事=玩家利用物的互动自主创造；嵌入叙事=设计者通过物的规则埋藏故事碎片。二者实为同一叙事的不同面向。',
+  '案例分析': '《旷野之息》以物理引擎和化学引擎构建规则体系，通过"引力法则""三角法则""三个标尺法则"隐性引导玩家，实现"聪明的谎言"——简单规则产生丰富叙事。',
+  '核心结论': '阅读超文本/玩游戏的人不比阅读传统书籍更自由。设计者通过能动之物规划玩家行为的手段更为精细。但"玩是谦恭，不是解放"——这种控制并非负面。',
+  '学术对话': '论文与尤尔(Juul)、阿尔萨斯(Aarseth)、盖尔(Gell)、博格斯特(Bogost)、詹金斯(Jenkins)、姜宇辉等学者展开深度对话，构建了从物的本体论到互动叙事学的完整理论链。'
+};
+const tooltip = document.getElementById('mmTooltip');
+document.querySelectorAll('.mindmap-node').forEach(node => {
+  const textEl = node.querySelector('text');
+  if (!textEl) return;
+  const key = textEl.textContent.trim();
+  node.addEventListener('mouseenter', e => {
+    tooltip.textContent = tooltipData[key] || '';
+    tooltip.classList.remove('hidden');
+    const rect = node.getBoundingClientRect();
+    tooltip.style.left = rect.left + rect.width / 2 - 140 + 'px';
+    tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+  });
+  node.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+});
+
+/* ── ECharts: Three Types ── */
+const chartTypes = echarts.init(document.getElementById('chartTypes'), null, { renderer: 'svg' });
+chartTypes.setOption({
+  grid: {
+    left: '8%',
+    right: '8%',
+    top: '15%',
+    bottom: '15%'
+  },
+  title: {
+    text: '游戏中物的分类与特性',
+    left: 'center', top: 10,
+    textStyle: { fontFamily: 'Noto Serif SC', fontSize: 16, color: '#2c2418' }
+  },
+  tooltip: {
+    trigger: 'item',
+    backgroundColor: 'rgba(255,252,245,0.95)',
+    borderColor: 'rgba(139,69,19,0.2)',
+    textStyle: { fontFamily: 'Noto Serif SC', color: '#2c2418', fontSize: 13 },
+    formatter: p => `<strong>${p.name}</strong><br/>${p.data.desc}`
+  },
+  series: [{
+    type: 'graph',
+    layout: 'none',
+    symbolSize: 70,
+    roam: false,
+    label: { show: true, fontFamily: 'Noto Serif SC', fontSize: 14, color: '#fff', fontWeight: 600 },
+    edgeSymbol: ['none', 'arrow'],
+    edgeSymbolSize: 8,
+    lineStyle: { width: 2, curveness: 0.15, opacity: 0.5 },
+    data: [
+      { name: '游戏中的物', x: 300, y: 50, symbolSize: 80, itemStyle: { color: '#8b4513' }, desc: '阿尔萨斯提出的游戏研究中的物的维度' },
+      { name: '虚构的物', x: 100, y: 200, itemStyle: { color: '#9e4a5f' }, desc: '贴图、装饰物。与规则无关，无法互动，仅呈现。如同小说电影中的物。' },
+      { name: '模拟的物', x: 300, y: 200, itemStyle: { color: '#2e6b62' }, desc: '可以打开的门、可以推动的箱子。遵循规则，能与玩家和其他物互动。' },
+      { name: '真实的物', x: 500, y: 200, itemStyle: { color: '#b8860b' }, desc: '迷宫等。规则或理念的实体化，本身就是结构化规则。' },
+      { name: '能动之物', x: 400, y: 310, symbolSize: 90, itemStyle: { color: '#c2703e' }, desc: '模拟的物+真实的物：被规则赋予能动性，是设计者意志的代理人，是新型叙事的载体。' }
+    ],
+    links: [
+      { source: '游戏中的物', target: '虚构的物', lineStyle: { color: '#9e4a5f' } },
+      { source: '游戏中的物', target: '模拟的物', lineStyle: { color: '#2e6b62' } },
+      { source: '游戏中的物', target: '真实的物', lineStyle: { color: '#b8860b' } },
+      { source: '模拟的物', target: '能动之物', lineStyle: { color: '#c2703e', type: 'dashed' } },
+      { source: '真实的物', target: '能动之物', lineStyle: { color: '#c2703e', type: 'dashed' } }
+    ]
+  }]
+});
+
+/* ── ECharts: Rule System ── */
+const chartRules = echarts.init(document.getElementById('chartRules'), null, { renderer: 'svg' });
+chartRules.setOption({
+  grid: {
+    left: '8%',
+    right: '8%',
+    top: '15%',
+    bottom: '15%'
+  },
+  title: {
+    text: '《旷野之息》化学引擎规则体系',
+    left: 'center', top: 10,
+    textStyle: { fontFamily: 'Noto Serif SC', fontSize: 16, color: '#2c2418' }
+  },
+  tooltip: {
+    backgroundColor: 'rgba(255,252,245,0.95)',
+    borderColor: 'rgba(139,69,19,0.2)',
+    textStyle: { fontFamily: 'Noto Serif SC', color: '#2c2418', fontSize: 13 }
+  },
+  series: [{
+    type: 'graph',
+    layout: 'none',
+    symbolSize: 60,
+    roam: false,
+    label: { show: true, fontFamily: 'Noto Serif SC', fontSize: 13, color: '#fff', fontWeight: 600 },
+    edgeSymbol: ['none', 'arrow'],
+    edgeSymbolSize: 10,
+    lineStyle: { width: 2, curveness: 0.2, opacity: 0.6 },
+    data: [
+      { name: '元素', x: 150, y: 80, symbolSize: 75, itemStyle: { color: '#c2703e' }, desc: '火、水、风、电等无固定形态的元素' },
+      { name: '物质', x: 450, y: 80, symbolSize: 75, itemStyle: { color: '#2e6b62' }, desc: '树木、石头、武器、角色等有形物质' },
+      { name: '物理引擎', x: 100, y: 230, symbolSize: 65, itemStyle: { color: '#6b5b3e' }, desc: '不改变物质状态（如推动石头、木头随水漂流）' },
+      { name: '化学引擎', x: 400, y: 230, symbolSize: 65, itemStyle: { color: '#9e4a5f' }, desc: '改变物质状态，是生成叙事的核心驱动力' },
+      { name: '生成叙事', x: 250, y: 310, symbolSize: 70, itemStyle: { color: '#8b4513' }, desc: '简单规则相乘产生复杂叙事效果——"聪明的谎言"' }
+    ],
+    links: [
+      { source: '元素', target: '物质', label: { show: true, formatter: '元素→物质\n改变状态', fontSize: 11, fontFamily: 'Noto Serif SC', color: '#5a4e3a' }, lineStyle: { color: '#c2703e' } },
+      { source: '元素', target: '元素', label: { show: true, formatter: '元素→元素\n改变状态', fontSize: 11, fontFamily: 'Noto Serif SC', color: '#5a4e3a' }, lineStyle: { color: '#b8860b', curveness: 0.4 } },
+      { source: '物质', target: '物理引擎', lineStyle: { color: '#6b5b3e' } },
+      { source: '物质', target: '化学引擎', lineStyle: { color: '#9e4a5f' } },
+      { source: '化学引擎', target: '生成叙事', lineStyle: { color: '#8b4513' } },
+      { source: '物理引擎', target: '生成叙事', lineStyle: { color: '#8b4513' } }
+    ]
+  }]
+});
+
+/* ── Resize ── */
+window.addEventListener('resize', () => {
+  chartTypes.resize();
+  chartRules.resize();
+});
+</script>
+</body>
+</html>
